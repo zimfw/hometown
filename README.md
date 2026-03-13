@@ -16,7 +16,8 @@ What does it show?
   * Git information when you are in a git repo:
     * Line break if `${HOMETOWN_LINEBREAK_BEFORE_GIT_REF}` is non-zero.
     * Git branch name, or commit short hash when in ['detached HEAD' state].
-    * `+`/`-` indicators when there are commits ahead and/or behind of remote.
+    * `+` and/or `-` indicators when there are commits ahead and/or behind of
+      remote, respectively.
     * Name of tag that contains current commit when in ['detached HEAD' state].
     * Line break if `${HOMETOWN_LINEBREAK_AFTER_GIT_REF}` is non-zero.
     * `$` indicator when there are stashed states.
@@ -47,13 +48,14 @@ variable is not defined, the respective default value is used.
 
 Requirements
 ------------
+
 Requires Zim Framework's [prompt-pwd] module to show the current working
 directory, and [git-info] to show git information.
 
 License
 -------
 
-[Hometown Prompt] by [Henry Bley-Vroman](https://www.github.com/olets) is licensed under
+[Hometown Prompt] by [Henry Bley-Vroman](https://github.com/olets) is licensed under
 [HL3-ECO-EXTR-MEDIA-MIL-SV-USTA](https://firstdonoharm.dev/build?modules=eco,extr,media,mil,sv,usta) and
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0).
 
