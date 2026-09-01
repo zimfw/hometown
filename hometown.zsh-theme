@@ -12,7 +12,6 @@ setopt nopromptbang prompt{cr,percent,sp,subst}
 zstyle ':zim:prompt-pwd:git-root' format '%U%d%u'
 zstyle ':zim:prompt-pwd:tail' length 2
 
-autoload -Uz add-zsh-hook
 typeset -gA git_info
 if (( ${+functions[git-info]} )); then
   zstyle ':zim:git-info' verbose yes
@@ -36,10 +35,10 @@ if (( ${+functions[git-info]} )); then
 }%b%c %A%B%p${${HOMETOWN_LINEBREAK_AFTER_GIT_REF:#0}:+%f
 }%S%F{247}%u?? %F{247}%UUU %F{247}%X_D %F{247}%M_M %F{247}%aA_ %F{247}%xD_ %F{247}%mM_ %F{247}%rR_%s'
 
-  add-zsh-hook precmd git-info
+  autoload -Uz add-zsh-hook && add-zsh-hook precmd git-info
 fi
 
 PS1='${${HOMETOWN_LINEBREAK_BEFORE_PROMPT:#0}:+
-}${SSH_TTY:+"%F{109}%n@%m%f "}${HOMETOWN_CUSTOM:+"${HOMETOWN_CUSTOM} "}%F{39}$(prompt-pwd)${(e)git_info[prompt]}%f
+}${SSH_TTY:+"%F{109}%n@%m%f "}${HOMETOWN_CUSTOM:+"%F{247}${HOMETOWN_CUSTOM} "}%F{39}$(prompt-pwd)${(e)git_info[prompt]}%f
 %F{%(?.76.88)}%#%f '
 unset RPS1
